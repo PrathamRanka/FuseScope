@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fusescope"
+version = "0.1.0"
+description = "A PyTorch microbenchmark for exploring kernel-fusion break-even points across tensor sizes."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.2"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.8"]
+
+[project.scripts]
+fusescope = "fusescope.benchmark:main"
+
+[tool.setuptools.packages.find]
+include = ["fusescope*"]
